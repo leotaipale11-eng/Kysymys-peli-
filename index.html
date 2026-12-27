@@ -410,8 +410,7 @@ function nextFiksu() {
     }
   }, 1000);
 }
-
-function submitFiksu() {
+  function submitFiksu() {
   clearInterval(fiksuInterval);
 
   const input = document.getElementById("fiksuInput");
@@ -425,10 +424,31 @@ function submitFiksu() {
   );
 
   if (valid) {
-    fiksuPoints += 25;
+    const roll = Math.random() * 100;
 
-    document.getElementById("fiksuStatus").textContent =
-      "Oikein! +25 pistettä 🎉";
+    let reward;
+    let rarity;
+
+    if (roll < 60) {
+      reward = Math.floor(Math.random() * 11);
+      rarity = "COMMON";
+    } else if (roll < 85) {
+      reward = Math.floor(Math.random() * 40) + 11;
+      rarity = "RARE";
+    } else if (roll < 97) {
+      reward = Math.floor(Math.random() * 50) + 51;
+      rarity = "EPIC";
+    } else {
+      reward = Math.floor(Math.random() * 400) + 101;
+      rarity = "LEGENDARY";
+    }
+
+    fiksuPoints += reward;
+
+    document.getElementById("fiksuStatus").innerHTML =
+      "🎉 OIKEIN!<br>" +
+      "<strong>" + rarity + "</strong><br>" +
+      "+" + reward + " pistettä!";
   } else {
     document.getElementById("fiksuStatus").textContent =
       "Väärin! Hyväksyttyjä vastauksia oli 25.";
@@ -436,8 +456,8 @@ function submitFiksu() {
 
   document.getElementById("fiksuPoints").textContent = fiksuPoints;
 
-  setTimeout(nextFiksu, 1200);
-}
+  setTimeout(nextFiksu, 1500);
+  }
 
 function endFiksu() {
   points += fiksuPoints;
